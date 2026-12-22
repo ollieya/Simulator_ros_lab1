@@ -1,0 +1,18 @@
+{
+  "world": "turtlebot3_autorace_2020.world",
+  "survey": "evidence/autorace_curve/course_geometry.json",
+  "coordinates": "Original course.png pixels, top left origin. Transform uses x=4*(u-0.5), y=4*(0.5-v), then yaw -3.14 rad.",
+  "geometry": "Hand-digitized lane centers from the original texture. The first arc uses the metric survey in autorace_original_route.json.",
+  "full_route_ready": false,
+  "zones": [
+    {"id": "start", "name": "Стартовая прямая и светофор", "status": "verified_prefix", "points_px": [[156,31],[133,31],[106,31],[84,31],[64,31]], "event_world_m": [1.30,-1.95]},
+    {"id": "first_curve", "name": "Первый левый поворот", "status": "blocked", "points_px": [[64,31],[51,34],[40,42],[33,53],[31,64],[31,91],[31,124]]},
+    {"id": "approach_branch", "name": "Подход к развилке", "status": "survey", "points_px": [[31,124],[35,140],[48,151],[64,156],[81,160],[96,155]], "event_world_m": [1.95,-1.0]},
+    {"id": "left_right", "name": "Развилка LEFT/RIGHT", "status": "blocked", "points_px": [[96,155],[96,124],[102,108],[114,98],[130,94],[146,98],[157,110],[162,125],[162,155]], "alternate_px": [[96,155],[96,186],[102,203],[114,213],[130,217],[146,213],[158,201],[162,186],[162,155]]},
+    {"id": "construction_approach", "name": "Связка к строительному участку", "status": "survey", "points_px": [[162,155],[177,155],[194,155],[211,160],[224,174],[227,188],[227,249],[221,265],[209,275],[195,279],[65,279],[51,282],[40,291],[33,303],[31,315]], "event_world_m": [1.0,0.04]},
+    {"id": "parking", "name": "Парковочная зона", "status": "blocked", "points_px": [[31,315],[31,432],[35,445],[46,456],[64,466],[146,466],[194,466],[244,466],[290,466]], "alternate_px": [[194,466],[194,435],[194,398],[194,373],[194,341]], "event_world_m": [0.74,1.95]},
+    {"id": "crossing", "name": "Подход к STOP и переезду", "status": "blocked", "points_px": [[290,466],[325,450],[359,466],[391,482],[422,466],[455,466],[471,463],[483,450],[488,435],[484,422],[473,411],[455,403],[325,403]], "event_world_m": [-1.35,1.04], "barrier_trigger_world_m": [-1.4,1.25]},
+    {"id": "tunnel", "name": "Тоннель и подход", "status": "blocked", "points_px": [[325,403],[311,399],[300,388],[292,373],[292,311],[295,298],[306,286],[325,279],[390,279],[404,284],[416,294],[421,311]], "event_world_m": [-1.544,0.0]},
+    {"id": "finish", "name": "Кандидат конечной зоны", "status": "survey", "points_px": [[421,311],[427,329],[441,338],[455,342],[470,337],[482,326],[487,311],[487,248]], "event_world_m": [-1.81,-0.06]}
+  ]
+}

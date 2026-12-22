@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "configuration_id": "autorace-objects-v1",
+  "hsv": {
+    "red": [[[0, 85, 45], [12, 255, 255]], [[165, 85, 45], [179, 255, 255]]],
+    "blue": [[[90, 85, 45], [135, 255, 255]]],
+    "yellow": [[[18, 90, 60], [40, 255, 255]]],
+    "green": [[[42, 90, 50], [85, 255, 255]]],
+    "dark": [[[0, 0, 0], [179, 255, 55]]],
+    "white": [[[0, 0, 110], [179, 75, 255]]]
+  },
+  "roi": [0.02, 0.02, 0.98, 0.93],
+  "candidates": {"min_area": 12, "min_side": 6, "max_side": 180, "max_components": 80, "aspect_range": [0.45, 1.9]},
+  "templates": {"size": 40, "minimum_score": 0.67, "ambiguity_margin": 0.055, "ambiguous_score": 0.57},
+  "lights": {"aspect_range": [0.26, 0.65], "min_height": 18, "min_lamp_pixels": 5, "slot_tolerance": 0.16, "minimum_dark_fraction": 0.64},
+  "barrier": {"minimum_length_px": 18, "minimum_aspect": 3.0, "minimum_red_sections": 2, "orientation_tolerance_deg": 22, "minimum_white_fraction": 0.17},
+  "filtering": {"confirm_frames": 2, "association_iou": 0.25, "max_gap_s": 0.8},
+  "stale_seconds": 1.5,
+  "calibration": {
+    "id": "gazebo-custom-tan-urdf-v1",
+    "source_size": [320, 240], "centre_px": [160.0, 120.0],
+    "horizontal_fov_rad": 3.183, "c2": 4.0,
+    "translation_base_link_m": [0.043, 0.0, 0.119],
+    "optical_rpy_rad": [-1.5707, 0.0, -1.57],
+    "optical_frame": "camera_optical_frame", "reported_frame": "camera_link",
+    "min_height_px": 9, "max_bearing_deg": 60, "distance_range_m": [0.2, 1.6],
+    "pixel_edge_uncertainty": 1.5, "maximum_relative_uncertainty": 0.4,
+    "origin": "Original burger AutoRace Xacro: custom tan c2=4 c3=0 scale_to_hfov=true. c1*f cancels under HFOV scaling. URDF fixed chain base_link to camera_frame=(.043,0,.119), optical RPY=(-1.5707,0,-1.57). Cross-check evidence/perspective/camera_parameters.json (base_footprint z=.129). CameraInfo negative fx is never used. No fitted pixel/metre constant. Visible colour height is measured in original texture and multiplied by SDF box height .25m."
+  },
+  "real_dimensions_m": {"sign_box": [0.12, 0.025, 0.25], "light_box": [0.12, 0.025, 0.25], "bar_box": [0.3, 0.02, 0.05]},
+  "model_root": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020"
+}

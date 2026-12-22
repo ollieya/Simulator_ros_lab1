@@ -1,0 +1,11 @@
+/catkin_ws/build/
+/catkin_ws/devel/
+/catkin_ws/install/
+/catkin_ws/.catkin_workspace
+/catkin_ws/src/CMakeLists.txt
+/evidence/
+/reference/
+/ROS_Lab1.zip
+__pycache__/
+*.pyc
+.pytest_cache/

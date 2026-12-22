@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot name="turtlebot3_stage1" xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- Include the unmodified official robot, including its front camera. -->
+  <xacro:include filename="$(find turtlebot3_description)/urdf/turtlebot3_burger_for_autorace_2020.urdf.xacro"/>
+
+  <!-- Gazebo cameras look along local +X; positive pitch points toward ground. -->
+  <link name="camera_line_link"/>
+  <joint name="camera_line_mount_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_line_link"/>
+    <origin xyz="0.09 0 0.28" rpy="0 0.9 0"/>
+  </joint>
+  <link name="camera_line_optical_frame"/>
+  <joint name="camera_line_optical_joint" type="fixed">
+    <parent link="camera_line_link"/>
+    <child link="camera_line_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-${pi/2} 0 -${pi/2}"/>
+  </joint>
+  <gazebo reference="camera_line_link">
+    <sensor name="camera_line" type="camera">
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.4</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.02</near><far>5</far></clip>
+      </camera>
+      <plugin name="camera_line_controller" filename="libgazebo_ros_camera.so">
+        <robotNamespace>/</robotNamespace>
+        <cameraName>camera_line</cameraName>
+        <frameName>camera_line_optical_frame</frameName>
+        <imageTopicName>image</imageTopicName>
+        <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+        <updateRate>15</updateRate>
+        <distortionK1>0</distortionK1><distortionK2>0</distortionK2><distortionK3>0</distortionK3>
+        <distortionT1>0</distortionT1><distortionT2>0</distortionT2>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

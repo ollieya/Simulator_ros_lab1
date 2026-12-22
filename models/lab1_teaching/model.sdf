@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<sdf version="1.6"><model name="lab1_teaching"><static>true</static><link name="asset_anchor"/></model></sdf>

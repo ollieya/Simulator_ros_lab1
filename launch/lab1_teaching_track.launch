@@ -1,0 +1,20 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="event_mode" default="mission"/>
+  <arg name="occupied_bay" default="1"/>
+  <arg name="spawn_delay_s" default="3"/>
+  <arg name="scan_rate_hz" default="10"/>
+  <arg name="front_env_texture_size" default="256"/>
+  <param name="navigation_fixture" value="true"/>
+  <param name="lab1_teaching_track" value="true"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(dirname)/../worlds/lab1_teaching_track.world"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+  <param name="robot_description" command="python3 $(dirname)/../scripts/robot_description.py --odometry-source encoder --scan-rate-hz $(arg scan_rate_hz) --front-env-texture-size $(arg front_env_texture_size)"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_teaching_robot"
+        launch-prefix="bash $(dirname)/../scripts/delayed_spawn.sh $(arg spawn_delay_s)"
+        args="-urdf -model autorace -x 0 -y -0.020 -z 0 -param robot_description"/>
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher"/>
+</launch>

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "configuration_id": "autorace-hsv-lanes-v1",
+  "hsv": {
+    "yellow": {"lower": [18, 100, 100], "upper": [40, 255, 255]},
+    "white": {"lower": [0, 0, 165], "upper": [179, 65, 255]}
+  },
+  "morphology": {"kernel": 3, "open_iterations": 1, "close_iterations": 1},
+  "candidates": {
+    "minimum_area_at_640x480": 60,
+    "minimum_height_ratio": 0.18,
+    "maximum_thickness_ratio": 0.09,
+    "minimum_rows": 8,
+    "maximum_components": 24,
+    "maximum_fit_rms_ratio": 0.012,
+    "minimum_inlier_ratio": 0.70,
+    "minimum_quality": 0.55,
+    "ambiguity_margin": 0.08
+  },
+  "profiles": {
+    "line": {
+      "original": {
+        "roi": [[0.16, 0.08], [0.80, 0.08], [0.94, 0.96], [0.06, 0.96]],
+        "reference_y_ratio": 0.80,
+        "reference_x_ratio": 0.50,
+        "sample_y_ratios": [0.40, 0.60, 0.80],
+        "width_ratio": [0.12, 0.80],
+        "maximum_heading_difference_deg": 110
+      },
+      "bev": {
+        "roi": [[0.12, 0.10], [0.88, 0.10], [0.88, 0.95], [0.12, 0.95]],
+        "reference_y_ratio": 0.80,
+        "reference_x_ratio": 0.50,
+        "sample_y_ratios": [0.35, 0.60, 0.80],
+        "width_ratio": [0.12, 0.65],
+        "maximum_heading_difference_deg": 35
+      }
+    },
+    "front": {
+      "original": {
+        "roi": [[0.25, 0.56], [0.75, 0.56], [0.97, 0.94], [0.03, 0.94]],
+        "reference_y_ratio": 0.82,
+        "reference_x_ratio": 0.50,
+        "sample_y_ratios": [0.65, 0.75, 0.82],
+        "width_ratio": [0.12, 0.88],
+        "maximum_heading_difference_deg": 115
+      },
+      "bev": {
+        "roi": [[0.18, 0.42], [0.82, 0.42], [0.82, 0.94], [0.18, 0.94]],
+        "reference_y_ratio": 0.82,
+        "reference_x_ratio": 0.50,
+        "sample_y_ratios": [0.50, 0.68, 0.82],
+        "width_ratio": [0.12, 0.65],
+        "maximum_heading_difference_deg": 40
+      }
+    }
+  }
+}

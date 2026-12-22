@@ -1,0 +1,8 @@
+{
+  "linear_speed_m_s": 0.04,
+  "angular_speed_rad_s": 0.20,
+  "publish_hz": 10.0,
+  "clock_timeout_s": 0.35,
+  "odometry_timeout_s": 0.60,
+  "gui_timeout_s": 0.75
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "autorace-2020-staged-v1",
+  "units": {"distance": "m", "time": "s", "angle": "rad", "speed": "m/s"},
+  "full_route_ready": false,
+  "initial_pose_m_rad": [0.8, -1.747, 0.0],
+  "limits": {"source_age_s": 0.6, "decision_lease_s": 0.35, "green_frames": 3, "green_spacing_s": 0.12, "minimum_object_quality": 0.72, "position_sigma_m": 0.25, "heading_sigma_deg": 10.0, "maximum_prefix_path_m": 0.15, "maximum_prefix_sim_s": 35.0, "stop_dwell_s": 3.0, "stop_speed_m_s": 0.001, "stop_angular_rad_s": 0.005},
+  "motion_controller": "existing LaneController line/bev; config/lane_controller.json unchanged",
+  "correction_policy": "map pose is a bounded-confidence gate/display; steering uses lane and relative own wheel odometry, never pose jumps",
+  "stages": [
+    {"id": "start_light", "label": "Стартовый светофор", "kind": "traffic_light", "validated": true, "map_xy_m": [1.3, -1.95], "entry": "explicit Start at rest; fresh confirmed housing", "exit": "3 distinct fresh green frames and lane/localization/lidar ready"},
+    {"id": "initial_straight", "label": "Ограниченная начальная прямая", "kind": "lane", "validated": true, "map_xy_m": [0.95, -1.747], "entry": "fresh green; existing lane Start", "exit": "own path 0.15m then actual zero; light required until 0.10m", "light_required_path_m": 0.10},
+    {"id": "first_curve", "label": "Первый тесный изгиб", "kind": "unavailable", "validated": false, "map_xy_m": [1.683, -1.674], "entry": "zero at prefix boundary", "exit": "Both observed boundaries and continuous verified free corridor needed", "blocked_reason": "Нет непрерывной наблюдаемой пары границ и подтверждения лидарного коридора внутри изгиба"},
+    {"id": "intersection", "label": "Перекрёсток LEFT / RIGHT", "kind": "unavailable", "validated": false, "map_xy_m": [1.95, -1.0], "entry": "verified curve exit and stationary fresh lane, pose and lidar; visual direction only", "exit": "Physical maneuver and observed lane reacquisition still need verification", "blocked_reason": "Выбор LEFT/RIGHT доступен по кадрам; физический манёвр заблокирован"},
+    {"id": "construction", "label": "Строительный участок", "kind": "unavailable", "validated": false, "map_xy_m": [1.0, 0.04], "entry": "construction sign plus zone", "exit": "NOT IMPLEMENTED: obstacle avoidance with observed corridor", "blocked_reason": "CONSTRUCTION отвергается; доступна только остановка перед препятствием"},
+    {"id": "parking", "label": "Парковка в свободном месте", "kind": "unavailable", "validated": false, "map_xy_m": [0.74, 1.95], "entry": "PARKING plus map and fresh lidar bay evidence", "exit": "NOT IMPLEMENTED: free bay selection and parking/exit", "blocked_reason": "Нет проверенного выбора места и парковочного регулятора; автоматический задний ход запрещён"},
+    {"id": "level_crossing", "label": "STOP и переезд", "kind": "unavailable", "validated": false, "map_xy_m": [-1.35, 1.04], "entry": "STOP in main_stop zone; stop boundary unvalidated", "exit": "actual zero, 3 ROS-s dwell, fresh open barrier AND clear lidar; crossing controller unvalidated", "blocked_reason": "Проверены наблюдения STOP; граница остановки и проезд под шлагбаумом не проверены"},
+    {"id": "tunnel", "label": "Тоннель", "kind": "unavailable", "validated": false, "map_xy_m": [-1.544, 0.0], "entry": "TUNNEL as nonmetric cue plus zone and wall lidar geometry", "exit": "NOT IMPLEMENTED: wall controller, obstacle handling and observed exit", "blocked_reason": "TUNNEL не используется для коррекции; стеновая навигация отсутствует"},
+    {"id": "finish", "label": "Финиш: кандидат требует проверки", "kind": "unavailable", "validated": false, "map_xy_m": [-1.81, -0.06], "entry": "candidate texture endpoint; coordinate approximate", "exit": "NOT IMPLEMENTED: independently verified finish crossing and rest", "blocked_reason": "В исходной миссии нет готового критерия финиша; координата по текстуре не является доказательством"}
+  ],
+  "safety": ["estop > fault zero > stale/obstacle zero > mission > manual only when mission disabled", "No blind or timed maneuver", "Low obstacles below scan plane may be invisible", "No stage skipping, automatic fault resume, truth input or extra publisher"],
+  "validation": "Staged prefix only. validated flags describe available subcontrollers; real run results are separate evidence, not config claims. Full E requires all route transitions validated."
+}

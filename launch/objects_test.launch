@@ -1,0 +1,8 @@
+<launch>
+  <!-- Isolated fixture, no robot, mission node, drive plugin or cmd_vel publisher. -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(dirname)/../evidence/objects/fixture.world"/>
+    <arg name="gui" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+</launch>

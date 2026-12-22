@@ -1,0 +1,22 @@
+{
+  "world": "turtlebot3_autorace_2020.world",
+  "survey": "evidence/autorace_curve/course_geometry.json",
+  "origin_world_m": [0.8, -1.749997780523194],
+  "start_world_m_rad": [0.8, -1.747, 0.0],
+  "curve_start_m": 0.7047167704954929,
+  "radius_m": 0.25191462109611285,
+  "lane_width_m": 0.25,
+  "exit_length_m": 0.10,
+  "lookahead_straight_m": 0.09,
+  "lookahead_curve_m": 0.055,
+  "continuous": {"stop": "straight", "extent": 0.248, "speed_m_s": 0.012, "maximum_path_m": 0.250, "maximum_sim_s": 30, "enabled": true},
+  "swept_trial": {"stop": "straight", "extent": 0.285, "speed_m_s": 0.010, "maximum_path_m": 0.290, "maximum_sim_s": 39, "enabled": true},
+  "stages": {
+    "A": {"stop": "straight", "extent": 0.23, "speed_m_s": 0.012, "maximum_path_m": 0.245, "maximum_sim_s": 27, "enabled": true},
+    "B": {"stop": "straight", "extent": 0.39, "speed_m_s": 0.012, "maximum_path_m": 0.425, "maximum_sim_s": 45, "enabled": false},
+    "C": {"stop": "entry", "extent": 0, "speed_m_s": 0.012, "maximum_path_m": 0.79, "maximum_sim_s": 76, "enabled": false},
+    "D": {"stop": "arc_deg", "extent": 12, "speed_m_s": 0.010, "maximum_path_m": 0.86, "maximum_sim_s": 100, "enabled": false},
+    "E": {"stop": "exit_m", "extent": 0.10, "speed_m_s": 0.010, "maximum_path_m": 1.34, "maximum_sim_s": 155, "enabled": false}
+  },
+  "full_route_ready": false
+}

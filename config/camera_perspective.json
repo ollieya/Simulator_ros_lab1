@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "calibration_id": "autorace-ground-v1",
+  "created_at": "2026-11-03T14:29:25.799001+00:00",
+  "cameras": {
+    "front": {
+      "topic": "/camera/image",
+      "source_size": [
+        320,
+        240
+      ],
+      "method": "local_ground_patch_Gazebo_custom_lens_TF",
+      "source_points": [
+        [
+          112.97018581042963,
+          132.16004035065222
+        ],
+        [
+          207.1829295634316,
+          132.16366810758328
+        ],
+        [
+          278.21860110487705,
+          150.49583399526742
+        ],
+        [
+          41.942272674207416,
+          150.4715278695084
+        ]
+      ],
+      "target_points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          639.0,
+          0.0
+        ],
+        [
+          639.0,
+          479.0
+        ],
+        [
+          0.0,
+          479.0
+        ]
+      ],
+      "homography": [
+        [
+          -0.6867029100707679,
+          -2.663631751709904,
+          429.602617676095
+        ],
+        [
+          0.0002558795593622907,
+          -6.638167295171232,
+          877.2715098593272
+        ],
+        [
+          -3.390007535529389e-08,
+          -0.008332502063258907,
+          1.0
+        ]
+      ],
+      "output_size": [
+        640,
+        480
+      ],
+      "pixels_per_metre": 639.0,
+      "ground_points_base_footprint_m": [
+        [
+          0.9696087636932708,
+          0.5,
+          0.0
+        ],
+        [
+          0.9696087636932708,
+          -0.5,
+          0.0
+        ],
+        [
+          0.22,
+          -0.5,
+          0.0
+        ],
+        [
+          0.22,
+          0.5,
+          0.0
+        ]
+      ],
+      "ground_plane_z_m": 0,
+      "ground_bounds_m": {
+        "near": 0.22,
+        "far": 0.9696087636932708,
+        "left": 0.5,
+        "right": -0.5
+      },
+      "tf": {
+        "parent": "base_footprint",
+        "child": "camera_optical_frame",
+        "translation": [
+          0.043000000000000003,
+          0.0,
+          0.129
+        ],
+        "quaternion": [
+          -0.500174950194526,
+          0.4997768059849613,
+          -0.4998249502016718,
+          0.5002231327650393
+        ]
+      },
+      "camera_info": {
+        "topic": "/camera/image",
+        "info_topic": "/camera/camera_info",
+        "width": 320,
+        "height": 240,
+        "frame_id": "camera_link",
+        "distortion_model": "plumb_bob",
+        "K": [
+          -3.313061098815712,
+          0.0,
+          160.5,
+          0.0,
+          -3.313061098815712,
+          120.5,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "D": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "P": [
+          -3.313061098815712,
+          0.0,
+          160.5,
+          0.23191427691709984,
+          0.0,
+          -3.313061098815712,
+          120.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "R": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tf": {
+          "parent": "base_footprint",
+          "child": "camera_optical_frame",
+          "translation": [
+            0.043000000000000003,
+            0.0,
+            0.129
+          ],
+          "quaternion": [
+            -0.500174950194526,
+            0.4997768059849613,
+            -0.4998249502016718,
+            0.5002231327650393
+          ]
+        },
+        "frames": [
+          {
+            "file": "front_raw_0.png",
+            "stamp_ns": 853940000000,
+            "frame_id": "camera_link"
+          },
+          {
+            "file": "front_raw_1.png",
+            "stamp_ns": 856411000000,
+            "frame_id": "camera_link"
+          },
+          {
+            "file": "front_raw_2.png",
+            "stamp_ns": 857407000000,
+            "frame_id": "camera_link"
+          },
+          {
+            "file": "front_raw_3.png",
+            "stamp_ns": 858115000000,
+            "frame_id": "camera_link"
+          },
+          {
+            "file": "front_raw_4.png",
+            "stamp_ns": 858781000000,
+            "frame_id": "camera_link"
+          }
+        ]
+      },
+      "optics": {
+        "reported_K_not_used": [
+          -3.313061098815712,
+          0.0,
+          160.5,
+          0.0,
+          -3.313061098815712,
+          120.5,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "reported_D": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal_fov_rad": 3.183,
+        "type": "custom",
+        "c1": 1.05,
+        "c2": 4.0,
+        "c3_default": 0.0,
+        "f": 1.0,
+        "fun": "tan",
+        "scale_to_hfov": true
+      },
+      "limitations": [
+        "Approximate local BEV: nonlinear wide-angle projection cannot be inverted by one homography.",
+        "Reported pinhole K has negative focal length and is NOT used; frame camera_link is absent from TF.",
+        "TF camera_optical_frame is the URDF optical frame of camera_frame; slight rounded RPY error retained.",
+        "No radial/spherical correction; no guarantee of global metric accuracy or straight edges.",
+        "Only the selected flat road patch is used; vertical objects are distorted."
+      ],
+      "approximate": true,
+      "valid_source_polygon": [
+        [
+          112.97018581042963,
+          132.16004035065222
+        ],
+        [
+          207.1829295634316,
+          132.16366810758328
+        ],
+        [
+          278.21860110487705,
+          150.49583399526742
+        ],
+        [
+          41.942272674207416,
+          150.4715278695084
+        ]
+      ],
+      "calibration_rationale": "Four metric corners projected through captured TF and camera model; no lane pixels used to fit H.",
+      "output_axes": "u=ppm*(left-y), v=ppm*(far-x); uniform metric grid; front only approximate"
+    },
+    "line": {
+      "topic": "/camera_line/image",
+      "source_size": [
+        640,
+        480
+      ],
+      "method": "pinhole_K_TF_ground_plane",
+      "source_points": [
+        [
+          74.83114157428518,
+          48.27401288678827
+        ],
+        [
+          566.168858425715,
+          48.27401288678819
+        ],
+        [
+          938.7215380563939,
+          482.79196870990575
+        ],
+        [
+          -297.7215380563933,
+          482.7919687099055
+        ]
+      ],
+      "target_points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          639.0,
+          0.0
+        ],
+        [
+          639.0,
+          479.0
+        ],
+        [
+          0.0,
+          479.0
+        ]
+      ],
+      "homography": [
+        [
+          1.5640368815851258,
+          1.3409943409334073,
+          -181.77383962186906
+        ],
+        [
+          0.0,
+          3.3361690467438323,
+          -161.05026966513896
+        ],
+        [
+          -2.8520780364881985e-19,
+          0.004197165431096885,
+          1.0
+        ]
+      ],
+      "output_size": [
+        640,
+        480
+      ],
+      "pixels_per_metre": 798.75,
+      "ground_points_base_footprint_m": [
+        [
+          0.7196870109546166,
+          0.4,
+          0.0
+        ],
+        [
+          0.7196870109546166,
+          -0.4,
+          0.0
+        ],
+        [
+          0.12,
+          -0.4,
+          0.0
+        ],
+        [
+          0.12,
+          0.4,
+          0.0
+        ]
+      ],
+      "ground_plane_z_m": 0,
+      "ground_bounds_m": {
+        "near": 0.12,
+        "far": 0.7196870109546166,
+        "left": 0.4,
+        "right": -0.4
+      },
+      "tf": {
+        "parent": "base_footprint",
+        "child": "camera_line_optical_frame",
+        "translation": [
+          0.09,
+          0.0,
+          0.29000000000000004
+        ],
+        "quaternion": [
+          0.6677063182319536,
+          -0.6677063182319536,
+          0.2327407841207234,
+          -0.23274078412072358
+        ]
+      },
+      "camera_info": {
+        "topic": "/camera_line/image",
+        "info_topic": "/camera_line/camera_info",
+        "width": 640,
+        "height": 480,
+        "frame_id": "camera_line_optical_frame",
+        "distortion_model": "plumb_bob",
+        "K": [
+          379.9173862805374,
+          0.0,
+          320.5,
+          0.0,
+          379.9173862805374,
+          240.5,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "D": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "P": [
+          379.9173862805374,
+          0.0,
+          320.5,
+          -0.0,
+          0.0,
+          379.9173862805374,
+          240.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "R": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tf": {
+          "parent": "base_footprint",
+          "child": "camera_line_optical_frame",
+          "translation": [
+            0.09,
+            0.0,
+            0.29000000000000004
+          ],
+          "quaternion": [
+            0.6677063182319536,
+            -0.6677063182319536,
+            0.2327407841207234,
+            -0.23274078412072358
+          ]
+        },
+        "frames": [
+          {
+            "file": "line_raw_0.png",
+            "stamp_ns": 859761000000,
+            "frame_id": "camera_line_optical_frame"
+          },
+          {
+            "file": "line_raw_1.png",
+            "stamp_ns": 861783000000,
+            "frame_id": "camera_line_optical_frame"
+          },
+          {
+            "file": "line_raw_2.png",
+            "stamp_ns": 863206000000,
+            "frame_id": "camera_line_optical_frame"
+          },
+          {
+            "file": "line_raw_3.png",
+            "stamp_ns": 864491000000,
+            "frame_id": "camera_line_optical_frame"
+          },
+          {
+            "file": "line_raw_4.png",
+            "stamp_ns": 868238000000,
+            "frame_id": "camera_line_optical_frame"
+          }
+        ]
+      },
+      "optics": {
+        "K": [
+          379.9173862805374,
+          0.0,
+          320.5,
+          0.0,
+          379.9173862805374,
+          240.5,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "D": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal_fov_rad": 1.4
+      },
+      "limitations": [
+        "Flat road z=0 in base_footprint; fixed mounting; body pitch/roll not compensated.",
+        "Vertical objects are not on the calibration plane and will be distorted."
+      ],
+      "approximate": false,
+      "valid_source_polygon": [
+        [
+          74.83114157428518,
+          48.27401288678827
+        ],
+        [
+          566.168858425715,
+          48.27401288678819
+        ],
+        [
+          938.7215380563939,
+          482.79196870990575
+        ],
+        [
+          -297.7215380563933,
+          482.7919687099055
+        ]
+      ],
+      "calibration_rationale": "Four metric corners projected through captured TF and camera model; no lane pixels used to fit H.",
+      "output_axes": "u=ppm*(left-y), v=ppm*(far-x); uniform metric grid; front only approximate"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "map_id": "lab1-teaching-v1",
+  "initial_pose_m_rad": [0.0, -0.02, 0.0],
+  "landmarks": [{
+    "id": "teaching_stop_sign", "type": "STOP", "zone": "teaching_stop", "frame": "map",
+    "static_confirmed": true, "position_xy_m": [-1.35, 4.58],
+    "size_m": [0.12, 0.025, 0.25], "orientation_rad": -1.5707963267948966,
+    "faces": [
+      {"id": "east", "point_xyz_m": [-1.3375, 4.58, 0.17819767], "normal_xy": [1, 0]},
+      {"id": "west", "point_xyz_m": [-1.3625, 4.58, 0.17819767], "normal_xy": [-1, 0]}
+    ],
+    "distance_range_m": [0.49, 1.04], "max_bearing_deg": 35,
+    "max_view_angle_deg": 45, "minimum_quality": 0.72
+  }],
+  "zones": [
+    {"id": "teaching_stop", "bounds_xy_m": [-1.0, 4.08, -0.5, 4.31], "landmarks": ["teaching_stop_sign"]},
+    {"id": "teaching_solid", "bounds_xy_m": [0.74, 0.69, 0.98, 1.16], "landmarks": [], "marking": {"solid_x": 0.68}},
+    {"id": "teaching_parking_1", "bounds_xy_m": [0.74, 1.36, 0.98, 1.92], "landmarks": [], "marking": {"solid_x": 0.68, "crossing_y": 2.16}},
+    {"id": "teaching_parking_2", "bounds_xy_m": [0.74, 2.11, 0.98, 2.68], "landmarks": [], "marking": {"solid_x": 0.68, "crossing_y": 2.92}}
+  ]
+}

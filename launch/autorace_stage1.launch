@@ -1,0 +1,40 @@
+<launch>
+  <arg name="mission_objects" default="true" />
+  <arg name="static_sweep_trial" default="false" />
+  <arg name="full_route_trial" default="false" />
+  <arg name="gui" default="true" />
+  <arg name="spawn_delay_s" default="20" />
+  <arg name="scan_rate_hz" default="5" />
+  <arg name="imu_rate_hz" default="$(eval 30 if arg('full_route_trial') else 0)" />
+  <arg name="front_env_texture_size" default="512" />
+  <arg name="odometry_source" default="encoder" />
+  <arg name="mission_odom_topic" default="/simulation/ground_truth" />
+  <arg name="x_pos" default="0.8"/>
+  <arg name="y_pos" default="-1.747"/>
+  <arg name="z_pos" default="0"/>
+  <arg name="yaw_pos" default="0"/>
+  <param name="navigation_fixture" value="false"/>
+  <param name="lab1_teaching_track" value="false"/>
+  <param name="autorace_static_sweep_trial" type="bool" value="$(arg static_sweep_trial)"/>
+  <param name="autorace_full_route_trial" type="bool" value="$(eval arg('full_route_trial') and arg('odometry_source') == 'encoder')"/>
+  <param name="autorace_stock_route_start" type="bool" value="$(eval arg('x_pos') == 0.8 and arg('y_pos') == -1.747 and arg('z_pos') == 0 and arg('yaw_pos') == 0 and arg('mission_objects'))"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(dirname)/../catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/worlds/turtlebot3_autorace_2020.world" />
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+  <param name="robot_description" command="python3 $(dirname)/../scripts/robot_description.py --odometry-source $(arg odometry_source) --scan-rate-hz $(arg scan_rate_hz) --front-env-texture-size $(arg front_env_texture_size) --imu-rate-hz $(arg imu_rate_hz)"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_urdf"
+        launch-prefix="bash $(dirname)/../scripts/delayed_spawn.sh $(arg spawn_delay_s)"
+        args="-urdf -model autorace -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos) -Y $(arg yaw_pos) -param robot_description"/>
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher"/>
+  <node pkg="ros_lab1_sim" type="mission_position.py" name="mission_world_position"/>
+  <!-- Preserve the official node and redirect ONLY its position input. -->
+  <group if="$(arg mission_objects)">
+    <remap from="odom" to="$(arg mission_odom_topic)"/>
+    <include file="$(find turtlebot3_autorace_core)/launch/turtlebot3_autorace_mission.launch" />
+  </group>
+</launch>

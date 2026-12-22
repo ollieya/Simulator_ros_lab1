@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "map_id": "autorace-static-sdf-v3",
+  "frame": "map",
+  "initial_pose_m_rad": [
+    0.8,
+    -1.747,
+    0.0
+  ],
+  "landmarks": [
+    {
+      "id": "parking_original",
+      "type": "PARKING",
+      "zone": "main_parking",
+      "position_xy_m": [
+        0.74,
+        1.95
+      ],
+      "static_confirmed": true,
+      "orientation_rad": -1.57,
+      "size_m": [
+        0.12,
+        0.025,
+        0.25
+      ],
+      "faces": [
+        {
+          "id": "minus_y",
+          "point_xyz_m": [
+            0.727500003963352,
+            1.9499900459161157,
+            0.19296992481203007
+          ],
+          "normal_xy": [
+            -0.9999996829318346,
+            -0.0007963267107332633
+          ]
+        },
+        {
+          "id": "plus_y",
+          "point_xyz_m": [
+            0.752499996036648,
+            1.9500099540838842,
+            0.19296992481203007
+          ],
+          "normal_xy": [
+            0.9999996829318346,
+            0.0007963267107332633
+          ]
+        }
+      ],
+      "frame": "map",
+      "measured_point": "Colour silhouette bbox centre on visible broad face; vertical centre derived from original texture, not SDF box centre",
+      "visible_geometry": {
+        "texture": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_parking/materials/textures/traffic_parking.png",
+        "texture_size": [
+          272,
+          532
+        ],
+        "colour_bbox": [
+          12,
+          11,
+          245,
+          242
+        ],
+        "vertical_extent_m": 0.1137218045112782,
+        "local_centre_z_m": 0.06296992481203008,
+        "horizontal_centre_offset_bound_m": 0.0006617647058823505,
+        "horizontal_convention": "Face centre X with symmetric UV ambiguity bounded by reported offset; add to measurement uncertainty"
+      },
+      "source": {
+        "world": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/worlds/turtlebot3_autorace_2020.world",
+        "model": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_parking/model.sdf",
+        "include_pose": " 0.74 1.95 0.13 0 0 -1.57",
+        "model_pose": "0 0 0 0 0 0",
+        "include_semantics": "include/pose overrides model/pose per SDF 1.6; link and visual poses compose",
+        "link_pose": "0 0 0 0 0 0",
+        "visual_pose": "0 0 0 0 0 0"
+      },
+      "distance_range_m": [
+        0.49,
+        1.04
+      ],
+      "max_bearing_deg": 35,
+      "max_view_angle_deg": 45,
+      "minimum_quality": 0.72
+    },
+    {
+      "id": "stop_original",
+      "type": "STOP",
+      "zone": "main_stop",
+      "position_xy_m": [
+        -1.35,
+        1.04
+      ],
+      "static_confirmed": true,
+      "orientation_rad": -1.57,
+      "size_m": [
+        0.12,
+        0.025,
+        0.25
+      ],
+      "faces": [
+        {
+          "id": "minus_y",
+          "point_xyz_m": [
+            -1.362499996036648,
+            1.0399900459161158,
+            0.17819767441860465
+          ],
+          "normal_xy": [
+            -0.9999996829318346,
+            -0.0007963267107332633
+          ]
+        },
+        {
+          "id": "plus_y",
+          "point_xyz_m": [
+            -1.3375000039633522,
+            1.0400099540838843,
+            0.17819767441860465
+          ],
+          "normal_xy": [
+            0.9999996829318346,
+            0.0007963267107332633
+          ]
+        }
+      ],
+      "frame": "map",
+      "measured_point": "Colour silhouette bbox centre on visible broad face; vertical centre derived from original texture, not SDF box centre",
+      "visible_geometry": {
+        "texture": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_stop/materials/textures/traffic_stop.png",
+        "texture_size": [
+          260,
+          430
+        ],
+        "colour_bbox": [
+          32,
+          27,
+          193,
+          193
+        ],
+        "vertical_extent_m": 0.11220930232558139,
+        "local_centre_z_m": 0.05319767441860465,
+        "horizontal_centre_offset_bound_m": 0.0006923076923076898,
+        "horizontal_convention": "Face centre X with symmetric UV ambiguity bounded by reported offset; add to measurement uncertainty"
+      },
+      "source": {
+        "world": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/worlds/turtlebot3_autorace_2020.world",
+        "model": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_stop/model.sdf",
+        "include_pose": " -1.35 1.04 0.125 0 -0 -1.57",
+        "model_pose": "0 0 0 0 0 0",
+        "include_semantics": "include/pose overrides model/pose per SDF 1.6; link and visual poses compose",
+        "link_pose": "0 0 0 0 0 0",
+        "visual_pose": "0 0 0 0 0 0"
+      },
+      "distance_range_m": [
+        0.49,
+        1.04
+      ],
+      "max_bearing_deg": 35,
+      "max_view_angle_deg": 45,
+      "minimum_quality": 0.72
+    },
+    {
+      "id": "main_light_original",
+      "type": "TRAFFIC_LIGHT",
+      "zone": "main_start_light",
+      "static_confirmed": true,
+      "position_xy_m": [
+        1.3,
+        -1.95
+      ],
+      "orientation_rad": 1.5708,
+      "size_m": [
+        0.12,
+        0.025,
+        0.25
+      ],
+      "faces": [
+        {
+          "id": "-1",
+          "point_xyz_m": [
+            1.3124999999999156,
+            -1.9499999540849362,
+            0.13
+          ],
+          "normal_xy": [
+            0.9999999999932537,
+            3.673205103346574e-06
+          ]
+        },
+        {
+          "id": "1",
+          "point_xyz_m": [
+            1.2875000000000845,
+            -1.9500000459150637,
+            0.13
+          ],
+          "normal_xy": [
+            -0.9999999999932537,
+            -3.673205103346574e-06
+          ]
+        }
+      ],
+      "frame": "map",
+      "measured_point": "Centre of detected static dark housing broad face, independent of lamp colour",
+      "source": {
+        "models": [
+          "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light_red/model.sdf",
+          "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light_yellow/model.sdf",
+          "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light_green/model.sdf"
+        ],
+        "mission": "core_node_mission:setTraffic; identity spawn pose; same nested visual pose in all three originals",
+        "visual_pose": "1.3 -1.95 0.13 0 0 1.5708"
+      },
+      "distance_range_m": [
+        0.49,
+        1.04
+      ],
+      "max_bearing_deg": 35,
+      "max_view_angle_deg": 45,
+      "minimum_quality": 0.72
+    }
+  ],
+  "zones": [
+    {
+      "id": "main_parking",
+      "bounds_xy_m": [
+        -0.45999999999999996,
+        0.75,
+        1.94,
+        3.15
+      ],
+      "landmarks": [
+        "parking_original"
+      ],
+      "entry": "Estimated map pose inside bounds, with unique class+range+bearing+visible-face association",
+      "limitation": "Surveyed static map; main mission traversal not yet verified; one landmark corrects position conditional on odometry heading"
+    },
+    {
+      "id": "main_stop",
+      "bounds_xy_m": [
+        -2.55,
+        -0.15999999999999992,
+        -0.15000000000000013,
+        2.24
+      ],
+      "landmarks": [
+        "stop_original"
+      ],
+      "entry": "Estimated map pose inside bounds, with unique class+range+bearing+visible-face association",
+      "limitation": "Surveyed static map; main mission traversal not yet verified; one landmark corrects position conditional on odometry heading"
+    },
+    {
+      "id": "main_start_light",
+      "bounds_xy_m": [
+        0.1,
+        -2.8,
+        1.5,
+        -1.1
+      ],
+      "landmarks": [
+        "main_light_original"
+      ],
+      "entry": "Unique static housing at validated range; colour is not an identity",
+      "limitation": "Housing replacement can temporarily remove observation"
+    }
+  ],
+  "survey_excluded": [
+    {
+      "id": "tunnel_original",
+      "type": "TUNNEL",
+      "zone": "main_tunnel",
+      "position_xy_m": [
+        -1.544,
+        0.0
+      ],
+      "static_confirmed": false,
+      "orientation_rad": 0.0,
+      "size_m": [
+        0.12,
+        0.025,
+        0.25
+      ],
+      "faces": [
+        {
+          "id": "minus_y",
+          "point_xyz_m": [
+            -1.544,
+            -0.0125,
+            0.1788429054054054
+          ],
+          "normal_xy": [
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "id": "plus_y",
+          "point_xyz_m": [
+            -1.544,
+            0.0125,
+            0.1788429054054054
+          ],
+          "normal_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "frame": "map",
+      "measured_point": "Colour silhouette bbox centre on visible broad face; vertical centre derived from original texture, not SDF box centre",
+      "visible_geometry": {
+        "texture": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_tunnel/materials/textures/tunnel.png",
+        "texture_size": [
+          298,
+          592
+        ],
+        "colour_bbox": [
+          30,
+          61,
+          246,
+          215
+        ],
+        "vertical_extent_m": 0.09079391891891891,
+        "local_centre_z_m": 0.0538429054054054,
+        "horizontal_centre_offset_bound_m": 0.0016107382550335546,
+        "horizontal_convention": "Face centre X with symmetric UV ambiguity bounded by reported offset; add to measurement uncertainty"
+      },
+      "source": {
+        "world": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/worlds/turtlebot3_autorace_2020.world",
+        "model": "catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_tunnel/model.sdf",
+        "include_pose": " -1.544 0.00 0.125 0 0 0",
+        "model_pose": "0 0 0.125 0 0 0",
+        "include_semantics": "include/pose overrides model/pose per SDF 1.6; link and visual poses compose",
+        "link_pose": "0 0 0 0 0 0",
+        "visual_pose": "0 0 0 0 0 0"
+      },
+      "distance_range_m": [
+        0.49,
+        1.04
+      ],
+      "max_bearing_deg": 35,
+      "max_view_angle_deg": 45,
+      "minimum_quality": 0.72,
+      "rejection_reason": "Original model is not declared static; real .75m view also remained template-ambiguous. Not eligible for correction."
+    }
+  ],
+  "settings": {
+    "max_age_s": 0.6,
+    "future_tolerance_s": 0.1,
+    "history_seconds": 3.0,
+    "max_history": 512,
+    "maximum_history_gap_s": 0.25,
+    "innovation_position_m": 0.3,
+    "innovation_bearing_deg": 18.0,
+    "innovation_heading_deg": 15.0,
+    "maximum_update_m": 0.04,
+    "maximum_update_heading_deg": 1.5,
+    "confirmation_frames": 3,
+    "minimum_frame_spacing_s": 0.12,
+    "confirmation_innovation_spread_m": 0.06,
+    "correction_interval_s": 0.5,
+    "gain_max": 0.5,
+    "minimum_pair_baseline_m": 0.3,
+    "minimum_pair_bearing_span_deg": 20.0,
+    "maximum_pair_fit_rms_m": 0.06,
+    "initial_position_sigma_m": 0.15,
+    "initial_heading_sigma_deg": 6.0,
+    "minimum_position_sigma_m": 0.04,
+    "position_drift_per_m": 0.05,
+    "heading_drift_deg_per_m": 4.0,
+    "position_drift_per_s": 0.001,
+    "heading_drift_deg_per_s": 0.02
+  },
+  "exclusions": {
+    "BARRIER": "Moving beam is not a static metric landmark; detector has no reliable range to fixed base."
+  }
+}

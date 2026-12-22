@@ -1,0 +1,15 @@
+<launch>
+  <arg name="x_pos" default="-0.01"/>
+  <arg name="y_pos" default="1.95"/>
+  <arg name="yaw_pos" default="0"/>
+  <arg name="fixture_world" default="$(dirname)/../evidence/localization/fixture/fixture.world"/>
+  <param name="localization_fixture" value="true"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg fixture_world)"/>
+    <arg name="gui" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+  <param name="robot_description" command="python3 $(dirname)/../scripts/robot_description.py --odometry-source encoder"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_localization_robot" args="-urdf -model autorace -x $(arg x_pos) -y $(arg y_pos) -z 0 -Y $(arg yaw_pos) -param robot_description"/>
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher"/>
+</launch>
